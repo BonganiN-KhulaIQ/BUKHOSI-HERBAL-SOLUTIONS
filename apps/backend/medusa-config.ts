@@ -1,0 +1,51 @@
+import { loadEnv, defineConfig } from '@medusajs/framework/utils'
+
+loadEnv(process.env.NODE_ENV || 'development', process.cwd())
+
+/**
+ * Production safety checks. The backend refuses to start in production with
+ * missing/placeholder secrets or CORS origins that are not ours.
+ */
+const PLACEHOLDER_SECRETS = new Set(['', 'supersecret', 'secret', 'changeme'])
+
+function assertProductionConfig() {
+  if (process.env.NODE_ENV !== 'production') return
+  const problems: string[] = []
+
+  for (const key of ['JWT_SECRET', 'COOKIE_SECRET'] as const) {
+    const value = (process.env[key] ?? '').trim()
+    if (PLACEHOLDER_SECRETS.has(value.toLowerCase()) || value.length < 32) {
+      problems.push(`${key} is missing, a placeholder, or shorter than 32 characters`)
+    }
+  }
+  if (!process.env.DATABASE_URL) problems.push('DATABASE_URL is not set')
+  if (!process.env.REDIS_URL) problems.push('REDIS_URL is not set (required in production)')
+  for (const key of ['STORE_CORS', 'ADMIN_CORS', 'AUTH_CORS'] as const) {
+    const value = process.env[key] ?? ''
+    if (!value) problems.push(`${key} is not set`)
+    if (/localhost|docs\.medusajs\.com/.test(value)) {
+      problems.push(`${key} contains localhost or docs.medusajs.com`)
+    }
+  }
+
+  if (problems.length) {
+    throw new Error(
+      `Refusing to start in production:\n - ${problems.join('\n - ')}`
+    )
+  }
+}
+
+assertProductionConfig()
+
+module.exports = defineConfig({
+  projectConfig: {
+    databaseUrl: process.env.DATABASE_URL,
+    http: {
+      storeCors: process.env.STORE_CORS!,
+      adminCors: process.env.ADMIN_CORS!,
+      authCors: process.env.AUTH_CORS!,
+      jwtSecret: process.env.JWT_SECRET,
+      cookieSecret: process.env.COOKIE_SECRET,
+    }
+  }
+})
