@@ -43,3 +43,6 @@ Option A with Resend (or SendGrid if the owner prefers zero extra work). One Joh
 - **Google Cloud free tier:** one e2-micro VM a month, limited to certain US regions (not Johannesburg); about 1 GB RAM against the 2 GB Medusa recommends. The $300 credit lasts only 90 days. Fine for testing, not a free permanent home.
 - **Gmail for order emails:** free, but personal accounts are capped at 500 messages a day, sends from a gmail.com address (spam risk), needs an app password, and needs a small custom provider. Workable stop-gap, not recommended.
 - **Resend free tier:** 3,000 emails a month (100 a day), best free option when sending from the shop's own domain.
+
+## Free prototype (decided 2 December 2026)
+For stakeholder demos only: Oracle Always Free VM, free sslip.io address, PayFast sandbox, emails logged. **R0 per month.** Details and limits in docs/PROTOTYPE_HOSTING.md. The paid figures above apply once funding is approved and the shop goes live.

@@ -45,6 +45,7 @@ services:
         NEXT_PUBLIC_MEDUSA_BACKEND_URL: https://${API_DOMAIN}
         NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY}
         NEXT_PUBLIC_BASE_URL: https://${SHOP_DOMAIN}
+        NEXT_PUBLIC_PROTOTYPE: ${PROTOTYPE_MODE:-no}
     restart: always
     depends_on: [backend]
   caddy:

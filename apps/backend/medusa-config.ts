@@ -39,8 +39,13 @@ function assertProductionConfig() {
   if (process.env.PAYFAST_MODE === 'live' && !process.env.PAYFAST_PASSPHRASE) {
     problems.push('PAYFAST_PASSPHRASE is required in live mode')
   }
-  if (!process.env.SENDGRID_API_KEY || !process.env.EMAIL_FROM) problems.push('SENDGRID_API_KEY and EMAIL_FROM are required in production (order emails)')
-  if (!process.env.OWNER_NOTIFY_EMAIL) problems.push('OWNER_NOTIFY_EMAIL is required in production (new order alerts)')
+  // PROTOTYPE_MODE=yes: free stakeholder demo. Test payments only, emails are logged not sent.
+  const prototype = process.env.PROTOTYPE_MODE === 'yes'
+  if (prototype && process.env.PAYFAST_MODE !== 'sandbox') problems.push('PROTOTYPE_MODE=yes requires PAYFAST_MODE=sandbox (no real payments on a prototype)')
+  if (!prototype) {
+    if (!process.env.SENDGRID_API_KEY || !process.env.EMAIL_FROM) problems.push('SENDGRID_API_KEY and EMAIL_FROM are required in production (order emails)')
+    if (!process.env.OWNER_NOTIFY_EMAIL) problems.push('OWNER_NOTIFY_EMAIL is required in production (new order alerts)')
+  }
   for (const key of ['STOREFRONT_URL', 'BACKEND_PUBLIC_URL'] as const) {
     if (!/^https:\/\//.test(process.env[key] ?? '')) problems.push(`${key} must be an https:// URL`)
   }
