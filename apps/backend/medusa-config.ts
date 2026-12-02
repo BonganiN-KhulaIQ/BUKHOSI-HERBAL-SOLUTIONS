@@ -53,6 +53,25 @@ assertProductionConfig()
 // PayFast payment provider: registered only when credentials are configured.
 const payfast = payfastConfig()
 
+// Production infrastructure on Redis: events, cache, and locking (the PayFast ITN
+// lock needs this when more than one process runs).
+const redisUrl = process.env.REDIS_URL
+const useRedis = process.env.NODE_ENV === 'production' && !!redisUrl
+const redisModules = useRedis
+  ? [
+      { key: 'eventBus', resolve: '@medusajs/medusa/event-bus-redis', options: { redisUrl } },
+      { key: 'cache', resolve: '@medusajs/medusa/cache-redis', options: { redisUrl } },
+      {
+        resolve: '@medusajs/medusa/locking',
+        options: {
+          providers: [
+            { resolve: '@medusajs/medusa/locking-redis', id: 'locking-redis', is_default: true, options: { redisUrl } },
+          ],
+        },
+      },
+    ]
+  : []
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -62,9 +81,17 @@ module.exports = defineConfig({
       authCors: process.env.AUTH_CORS!,
       jwtSecret: process.env.JWT_SECRET,
       cookieSecret: process.env.COOKIE_SECRET,
-    }
+    },
+    // "server" = API + admin, "worker" = jobs and subscribers, unset = both (dev).
+    workerMode: (process.env.MEDUSA_WORKER_MODE as 'shared' | 'worker' | 'server') || 'shared',
+    redisUrl: useRedis ? redisUrl : undefined,
+  },
+  admin: {
+    disable: process.env.DISABLE_MEDUSA_ADMIN === 'true',
+    backendUrl: process.env.BACKEND_PUBLIC_URL,
   },
   modules: [
+    ...redisModules,
     // Emails: SendGrid when configured, otherwise the local provider just logs them.
     {
       resolve: '@medusajs/medusa/notification',
