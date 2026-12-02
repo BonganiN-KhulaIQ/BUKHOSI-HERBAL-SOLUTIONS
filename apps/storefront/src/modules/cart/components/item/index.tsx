@@ -28,21 +28,24 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
     setError(null)
     setUpdating(true)
 
-    await updateLineItem({
-      lineId: item.id,
-      quantity,
-    })
-      .catch((err) => {
-        setError(err.message)
-      })
-      .finally(() => {
-        setUpdating(false)
-      })
+    try {
+      const result = await updateLineItem({ lineId: item.id, quantity })
+      if (result?.error) setError(result.error)
+    } catch {
+      setError("Could not update the cart. Please try again.")
+    } finally {
+      setUpdating(false)
+    }
   }
 
   // TODO: Update this to grab the actual max inventory
-  const maxQtyFromInventory = 10
-  const maxQuantity = item.variant?.manage_inventory ? 10 : maxQtyFromInventory
+  const stock = item.variant?.manage_inventory
+    ? (item.variant as any)?.inventory_quantity
+    : undefined
+  const maxQuantity = Math.max(
+    1,
+    Math.min(10, typeof stock === "number" ? stock : 10)
+  )
 
   return (
     <Table.Row className="w-full" data-testid="product-row">
@@ -93,10 +96,6 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                   </option>
                 )
               )}
-
-              <option value={1} key={1}>
-                1
-              </option>
             </CartItemSelect>
             {updating && <Spinner />}
           </div>

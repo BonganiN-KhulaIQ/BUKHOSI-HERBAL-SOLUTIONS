@@ -27,7 +27,15 @@ export const listCategories = async (query?: Record<string, unknown>) => {
 }
 
 export const getCategoryByHandle = async (categoryHandle: string[]) => {
-  const handle = `${categoryHandle.join("/")}`
+  const safeDecode = (v: string) => {
+    try {
+      return decodeURIComponent(v)
+    } catch {
+      return v
+    }
+  }
+  // Route params can arrive percent-encoded (e.g. "beauty-%26-body"); handles are stored decoded.
+  const handle = categoryHandle.map(safeDecode).join("/")
 
   const next = {
     ...(await getCacheOptions("categories")),

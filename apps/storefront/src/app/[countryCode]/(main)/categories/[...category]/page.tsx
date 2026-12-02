@@ -22,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   try {
     const productCategory = await getCategoryByHandle(params.category)
 
-    const title = productCategory.name + " | BUKHOSI Herbal Solutions"
+    const title = productCategory.name
 
     const description = productCategory.description ?? `${title} category.`
 
@@ -30,7 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: `${title} | BUKHOSI Herbal Solutions`,
       description,
       alternates: {
-        canonical: `${params.category.join("/")}`,
+        canonical: `/${params.countryCode}/categories/${params.category.join("/")}`,
       },
     }
   } catch {

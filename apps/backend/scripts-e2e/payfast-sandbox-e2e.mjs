@@ -96,12 +96,12 @@ if (orderId) {
 // Compliance gate
 const { data: all } = await j(`/admin/products?handle=king-bloom-juice`, { token: admin });
 const pid = all.products[0].id;
-await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "restricted" } } });
 const kv = (await j(`/store/products?handle=king-bloom-juice&fields=*variants`)).data.products[0].variants[0].id;
+await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { status: "draft", metadata: { compliance_status: "restricted" } } });
 const c2 = (await j("/store/carts", { method: "POST", body: { region_id: region.id } })).data.cart;
 const blocked = await j(`/store/carts/${c2.id}/line-items`, { method: "POST", body: { variant_id: kv, quantity: 1 } });
 check("restricted product cannot be added to cart", blocked.status >= 400, `status=${blocked.status} ${blocked.data?.message ?? ""}`);
-await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "pending_review" } } });
+await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { status: "published", metadata: { compliance_status: "pending_review" } } });
 
 // Restricted AFTER carting: paid at PayFast but must not become an order, and PayFast must not retry forever.
 {
@@ -113,14 +113,14 @@ await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metada
   const pc3 = (await j("/store/payment-collections", { method: "POST", body: { cart_id: c3.id } })).data.payment_collection;
   const s3 = (await j(`/store/payment-collections/${pc3.id}/payment-sessions`, { method: "POST", body: { provider_id: "pp_payfast_payfast" } })).data.payment_collection.payment_sessions[0];
   const t3 = (await j(`/store/carts/${c3.id}`)).data.cart.total;
-  await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "restricted" } } });
+  await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { status: "draft", metadata: { compliance_status: "restricted" } } });
   const comp = await j(`/store/carts/${c3.id}/complete`, { method: "POST" });
   check("cart with a product restricted after carting cannot complete", comp.data?.type !== "order", `type=${comp.data?.type}`);
   const p3 = [["m_payment_id", s3.id], ["pf_payment_id", "1089299"], ["payment_status", "COMPLETE"], ["item_name", "BUKHOSI order"], ["amount_gross", Number(t3).toFixed(2)], ["amount_fee", "-3.00"], ["amount_net", "97.00"], ["merchant_id", process.env.MERCHANT_ID ?? "10000100"]];
   const rr = await postItn(itn(p3));
   const st3 = (await j(`/store/payfast/status?cart_id=${c3.id}`)).data.order_id;
   check("paid-but-restricted: acknowledged (no retry loop) and no order created", rr.status === 200 && !st3, `status=${rr.status} order=${st3}`);
-  await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "pending_review" } } });
+  await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { status: "published", metadata: { compliance_status: "pending_review" } } });
 }
 
 fake.close();

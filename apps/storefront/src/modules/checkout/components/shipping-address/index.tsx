@@ -208,7 +208,11 @@ const ShippingAddress = ({
         <Input
           label="Phone"
           name="shipping_address.phone"
+          type="tel"
           autoComplete="tel"
+          required
+          pattern="\+?[0-9 ()\-]{9,18}"
+          title="Enter a phone number we can reach you on, e.g. 082 123 4567"
           value={formData["shipping_address.phone"]}
           onChange={handleChange}
           data-testid="shipping-phone-input"
