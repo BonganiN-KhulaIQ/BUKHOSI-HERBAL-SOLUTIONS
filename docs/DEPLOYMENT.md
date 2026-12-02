@@ -57,9 +57,7 @@ Free uptime check on `https://api.<domain>/health` and the storefront home page,
 ## 9. Go-live gate (owner approval required for each)
 
 - [x] Phase 8 done: no critical or high issue open (docs/PHASE8_REPORT.md)
-- [ ] Rate limiting on logins in place (Cloudflare free plan in front, or Caddy rate-limit build); consider limiting `/app` and `/admin` to the owner's IP (SEC-02)
-- [ ] Customer password minimum length added (SEC-07)
-- [ ] "All products" page layout shift fixed
+- [x] Login rate limiting (in the app) and 10-character minimum password: done. Recommended extra: Cloudflare free plan in front, and limit `/app` and `/admin` to the owner's IP
 - [ ] Owner approves hosting option and the monthly spend
 - [ ] Own PayFast account verified (ID, address, bank proof), live merchant ID/key/passphrase supplied
 - [ ] Email provider decided and sender verified; test order emails received
