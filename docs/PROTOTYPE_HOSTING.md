@@ -32,3 +32,12 @@ Untested parts: Docker images, compose, Caddy certificates and this script have 
 
 ## When funding is approved
 Follow `docs/DEPLOYMENT.md` and `docs/COST_REPORT.md`: paid server, own domain, own PayFast live account, real email, remove `PROTOTYPE_MODE` and `ALLOW_SANDBOX_IN_PRODUCTION`.
+
+## Alternative with no card and no server: GitHub Codespaces (untested)
+For when there is no card or money. GitHub's free personal allowance (about 120 core-hours a month, check current limits) runs the prototype in the cloud, in the browser.
+1. On GitHub open the repository, click Code, then Codespaces, then Create codespace on main (use the 2-core machine).
+2. Wait 10-15 minutes. The setup runs by itself and prints the shop link and the admin login at the end.
+3. If it asks, open the PORTS tab and set ports 8000 and 9000 to Public. Send the shop link to stakeholders.
+4. When the Codespace stops, reopen it and run `bash deploy/codespace-start.sh start`. Links stay the same for the same Codespace.
+5. Stop the Codespace when not demoing so the free hours last. Test payments only; nothing real is sold.
+Written but never run in a real Codespace: expect small fixes on first use.
