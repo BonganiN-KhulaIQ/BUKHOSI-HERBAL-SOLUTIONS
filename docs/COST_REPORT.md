@@ -38,3 +38,8 @@ First-year one-off: domain about R89-R119. There is no software licence cost (Me
 ## Recommendation
 
 Option A with Resend (or SendGrid if the owner prefers zero extra work). One Johannesburg server keeps the shop fast for South African customers and keeps rand costs predictable. The trade-off: it is one server, so the backup and restore routine in `docs/RUNBOOK.md` matters, and someone must apply security updates. Option B costs a little more attention-free but charges by usage and hosts abroad.
+
+## Free options checked (2 December 2026)
+- **Google Cloud free tier:** one e2-micro VM a month, limited to certain US regions (not Johannesburg); about 1 GB RAM against the 2 GB Medusa recommends. The $300 credit lasts only 90 days. Fine for testing, not a free permanent home.
+- **Gmail for order emails:** free, but personal accounts are capped at 500 messages a day, sends from a gmail.com address (spam risk), needs an app password, and needs a small custom provider. Workable stop-gap, not recommended.
+- **Resend free tier:** 3,000 emails a month (100 a day), best free option when sending from the shop's own domain.

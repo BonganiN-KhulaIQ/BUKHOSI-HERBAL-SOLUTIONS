@@ -73,6 +73,8 @@ const Register = ({ setCurrentView }: Props) => {
             required
             type="password"
             autoComplete="new-password"
+            minLength={10}
+            title="At least 10 characters"
             data-testid="password-input"
           />
         </div>

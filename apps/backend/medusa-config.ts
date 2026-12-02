@@ -23,6 +23,16 @@ function assertProductionConfig() {
       problems.push(`${key} is missing, a placeholder, or shorter than 32 characters`)
     }
   }
+  const jwt = (process.env.JWT_SECRET ?? '').trim()
+  const cookie = (process.env.COOKIE_SECRET ?? '').trim()
+  if (jwt && jwt === cookie) problems.push('JWT_SECRET and COOKIE_SECRET must be different')
+  if (/^(.)\1+$/.test(jwt) || /^(.)\1+$/.test(cookie)) problems.push('JWT_SECRET/COOKIE_SECRET must not be one repeated character')
+  if (process.env.PAYFAST_MERCHANT_ID) {
+    if (!process.env.PAYFAST_MODE) problems.push('PAYFAST_MODE must be set explicitly (sandbox or live)')
+    if (process.env.PAYFAST_RECORD_SECRET && process.env.PAYFAST_RECORD_SECRET === process.env.JWT_SECRET) problems.push('PAYFAST_RECORD_SECRET must not equal JWT_SECRET')
+    if (process.env.PAYFAST_MODE === 'live' && process.env.PAYFAST_MERCHANT_ID === '10000100') problems.push('PAYFAST_MODE=live cannot use the shared sandbox merchant 10000100')
+    if (process.env.PAYFAST_MODE === 'sandbox' && process.env.ALLOW_SANDBOX_IN_PRODUCTION !== 'yes') problems.push('PAYFAST_MODE=sandbox in production needs ALLOW_SANDBOX_IN_PRODUCTION=yes (pre-launch testing only; remove before go-live)')
+  }
   if (process.env.PAYFAST_MODE === 'live' && process.env.PAYFAST_LIVE_APPROVED !== 'yes') {
     problems.push('PAYFAST_MODE=live requires PAYFAST_LIVE_APPROVED=yes (set only after written owner approval)')
   }
@@ -31,11 +41,17 @@ function assertProductionConfig() {
   }
   if (!process.env.SENDGRID_API_KEY || !process.env.EMAIL_FROM) problems.push('SENDGRID_API_KEY and EMAIL_FROM are required in production (order emails)')
   if (!process.env.OWNER_NOTIFY_EMAIL) problems.push('OWNER_NOTIFY_EMAIL is required in production (new order alerts)')
+  for (const key of ['STOREFRONT_URL', 'BACKEND_PUBLIC_URL'] as const) {
+    if (!/^https:\/\//.test(process.env[key] ?? '')) problems.push(`${key} must be an https:// URL`)
+  }
   if (!process.env.DATABASE_URL) problems.push('DATABASE_URL is not set')
   if (!process.env.REDIS_URL) problems.push('REDIS_URL is not set (required in production)')
   for (const key of ['STORE_CORS', 'ADMIN_CORS', 'AUTH_CORS'] as const) {
     const value = process.env[key] ?? ''
     if (!value) problems.push(`${key} is not set`)
+    if (value.split(',').some((o) => { const t = o.trim(); return t === '*' || t === '.*' || !/^https:\/\//.test(t) })) {
+      problems.push(`${key} must list https:// origins only (no wildcards)`)
+    }
     if (/localhost|docs\.medusajs\.com/.test(value)) {
       problems.push(`${key} contains localhost or docs.medusajs.com`)
     }

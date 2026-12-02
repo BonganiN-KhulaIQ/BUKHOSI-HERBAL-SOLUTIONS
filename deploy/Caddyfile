@@ -1,7 +1,18 @@
 # Caddy obtains and renews HTTPS certificates automatically.
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
 {$SHOP_DOMAIN}, www.{$SHOP_DOMAIN} {
+	import security
 	reverse_proxy storefront:8000
 }
 {$API_DOMAIN} {
+	import security
+	# Admin login and API auth are a password-guessing target: add rate limiting
+	# (Cloudflare free plan in front, or a Caddy build with caddy-ratelimit) and
+	# consider restricting /app and /admin to the owner's IP. See docs/DEPLOYMENT.md.
 	reverse_proxy backend:9000
 }

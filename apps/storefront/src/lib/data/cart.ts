@@ -24,7 +24,7 @@ import { getLocale } from "./locale-actions"
 export async function retrieveCart(cartId?: string, fields?: string) {
   const id = cartId || (await getCartId())
   fields ??=
-    "*items, *region, *items.product, *items.variant, *items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name"
+    "*items, *region, *items.product, *items.variant, +items.variant.inventory_quantity, *items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name"
 
   if (!id) {
     return null
@@ -178,16 +178,24 @@ export async function updateLineItem({
     ...(await getAuthHeaders()),
   }
 
-  await sdk.store.cart
-    .updateLineItem(cartId, lineId, { quantity }, {}, headers)
-    .then(async () => {
-      const cartCacheTag = await getCacheTag("carts")
-      revalidateTag(cartCacheTag, { expire: 0 })
-
-      const fulfillmentCacheTag = await getCacheTag("fulfillment")
-      revalidateTag(fulfillmentCacheTag, { expire: 0 })
-    })
-    .catch(medusaError)
+  // Return the problem instead of throwing: production builds hide thrown
+  // server-action messages behind a generic React error.
+  try {
+    await sdk.store.cart.updateLineItem(cartId, lineId, { quantity }, {}, headers)
+  } catch (e: any) {
+    const status = e?.status ?? e?.response?.status
+    return {
+      error:
+        status === 400
+          ? "Sorry, we don't have that many in stock."
+          : "Could not update the cart. Please try again.",
+    }
+  }
+  const cartCacheTag = await getCacheTag("carts")
+  revalidateTag(cartCacheTag, { expire: 0 })
+  const fulfillmentCacheTag = await getCacheTag("fulfillment")
+  revalidateTag(fulfillmentCacheTag, { expire: 0 })
+  return { error: null as string | null }
 }
 
 export async function deleteLineItem(lineId: string) {
@@ -357,6 +365,11 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
     const cartId = getCartId()
     if (!cartId) {
       throw new Error("No existing cart found when setting addresses")
+    }
+
+    const phoneDigits = String(formData.get("shipping_address.phone") ?? "").replace(/\D/g, "")
+    if (phoneDigits.length < 9 || phoneDigits.length > 15) {
+      throw new Error("Please enter a valid phone number (at least 9 digits).")
     }
 
     const data = {

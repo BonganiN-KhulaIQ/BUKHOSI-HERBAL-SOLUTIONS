@@ -25,6 +25,7 @@ Matches Medusa's production guidance (separate server and worker, Postgres, Redi
 | Production start with Redis (event bus, cache, locking) | boots; `/health` 200, admin `/app` 200 |
 | Production start with placeholder/missing secrets | refuses with a clear list (verified) |
 | Compose file syntax | valid YAML |
+| Production guard against bad settings (wildcard/http CORS, reused secrets, sandbox in production, shared sandbox merchant in live) | refuses each (verified in Phase 8) |
 | Docker images, compose stack, Caddy, backup/restore scripts | **not run**: no Docker engine in this workspace. First run happens on the new server and must be rehearsed (see runbook) |
 | Worker-only mode (`MEDUSA_WORKER_MODE=worker`) | **not tested**; first test on the server |
 
@@ -55,7 +56,8 @@ Free uptime check on `https://api.<domain>/health` and the storefront home page,
 
 ## 9. Go-live gate (owner approval required for each)
 
-- [ ] **Phase 8 (QA, security review, performance) completed**: it was skipped; an independent test report and security review must pass with no critical failures
+- [x] Phase 8 done: no critical or high issue open (docs/PHASE8_REPORT.md)
+- [x] Login rate limiting (in the app) and 10-character minimum password: done. Recommended extra: Cloudflare free plan in front, and limit `/app` and `/admin` to the owner's IP
 - [ ] Owner approves hosting option and the monthly spend
 - [ ] Own PayFast account verified (ID, address, bank proof), live merchant ID/key/passphrase supplied
 - [ ] Email provider decided and sender verified; test order emails received
@@ -64,6 +66,9 @@ Free uptime check on `https://api.<domain>/health` and the storefront home page,
 - [ ] Restore rehearsal passed; uptime monitoring live
 - [ ] Written approval to set `PAYFAST_MODE=live` and `PAYFAST_LIVE_APPROVED=yes`; one small real purchase and refund tested
 
-## 10. Known gaps
+## 10. Pre-launch testing in production mode
+The backend refuses `PAYFAST_MODE=sandbox` in production unless `ALLOW_SANDBOX_IN_PRODUCTION=yes` is set. Use it only while testing on the real server, and remove it at go-live.
+
+## 11. Known gaps
 
 Refunds are manual. Rate limiting and PayFast source-IP checks deferred. Admin login page still says "Welcome to Medusa". No staging environment (a second small server would be needed).

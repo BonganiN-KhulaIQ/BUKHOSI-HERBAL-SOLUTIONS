@@ -9,7 +9,8 @@ WORKDIR /repo/apps/backend
 RUN pnpm build
 # medusa build writes a self-contained server to .medusa/server
 WORKDIR /repo/apps/backend/.medusa/server
-RUN corepack enable && npm install --omit=dev --no-audit --no-fund
+# Build fails if the shipped tree has any high or critical advisory (moderate ones are reviewed in docs/DEPLOYMENT.md)
+RUN npm install --omit=dev --no-fund && npm audit --omit=dev --audit-level=high
 
 FROM node:22-slim
 ENV NODE_ENV=production
