@@ -53,3 +53,7 @@ Last updated: 2 December 2026
 - Defect fixed: the cart "remove" control was an unlabelled icon with no test hook; it is now labelled "Remove".
 - Not done / needs owner: order confirmation emails (no email provider configured), real stock numbers (products are stock-managed, so with zero stock they show as unavailable), the owner's PayFast sandbox account.
 - Dev note: after a storefront rebuild, delete `apps/storefront/.next` first; stale cached pages caused chunk errors in testing.
+
+## Phase 7 - admin and reporting (feat/admin-reporting)
+- Sales overview page and API, product "Selling status" widget, restricted-cannot-be-published guard, owner admin guide. Tests: 79 unit tests; admin browser e2e `scripts-e2e/admin_e2e.py` 11/11 (login, sales page, widget, publish guard, unauthenticated access refused).
+- Not verified: admin on a phone-size screen; walkthrough with the owner is the phase gate.
