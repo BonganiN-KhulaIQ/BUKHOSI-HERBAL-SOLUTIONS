@@ -14,3 +14,6 @@ Status: Accepted by owner (recommended option), 2 December 2026. `@medusajs/rbac
 
 ## ADR-005: Disable agent-facing endpoints until reviewed
 Status: Accepted (part of the approved architecture). `/ucp/*`, `/buy/*`, `/llms.txt` expose cart and checkout creation to automated clients. Disabled in Phase 3; re-enable only through an ADR and security review.
+
+## ADR-006: Base store seeded for South Africa only
+Status: Accepted (Phase 3). Seed creates the BUKHOSI sales channel, ZAR store, "South Africa" region (ZA), ZA tax region, one placeholder stock location and fulfilment zone. It creates no products, prices, shipping options or policy values. The starter's EUR/European demo seed, demo-product script and invented policy defaults were removed. Production boot is blocked by `medusa-config.ts` when secrets are placeholders, Redis is unset, or CORS contains localhost or docs.medusajs.com.

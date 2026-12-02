@@ -75,6 +75,10 @@ The main session is the **CTO / lead orchestrator**: it plans, delegates, review
 
 Inspect before implementing; plan before coding; do not overwrite or delete without understanding; TypeScript throughout; validate external input; handle errors; keep secrets out of code; document significant decisions (ADR); test every important feature; never claim a feature works without testing it; no fake buttons on critical paths; do not suppress errors to pass a build; do not silently change requirements; meaningful commits; never deploy to production without human approval.
 
+## Medusa/Next.js working notes
+
+Read `AGENTS.md` (from the Medusa DTC starter) for the backend/storefront map and commands, and the `AGENTS.md` inside each installed `@medusajs/*` package before using its API. Where `AGENTS.md` and `.claude/rules/` differ, the rules here win.
+
 ## Project Commands
 
 See `.claude/skills/project-conventions/SKILL.md`.
