@@ -3,7 +3,6 @@ import { listCollections } from "@lib/data/collections";
 import { Text, clx } from "@modules/common/components/ui";
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
-import { BUSINESS_DETAILS } from "@lib/business-details"
 import { BRAND } from "@lib/brand";
 import { BUSINESS_DETAILS } from "@lib/business-details";
 
