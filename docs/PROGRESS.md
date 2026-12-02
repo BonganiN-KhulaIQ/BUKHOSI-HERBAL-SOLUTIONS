@@ -40,3 +40,10 @@ Last updated: 2 December 2026
 - Terms, privacy, shipping and returns pages are drafts pending legal review; shipping and returns show "not published yet" until the owner gives values.
 - Search index switched to ZAR (run `db:migrate:search`).
 - Still needed from owner: soap name/description/photo, two unnamed products, ingredients, sizes/weights, stock, delivery prices and areas, return policy, legal entity details.
+
+## Phase 5 - commerce backend (feat/commerce-backend)
+- PayFast payment provider, ITN webhook (`/hooks/payfast`), status endpoint, compliance gate hooks, collection shipping option (`configure-commerce` script), storefront PayFast button with return, cancel and pending pages.
+- Verified: backend typecheck clean; 17 unit tests; 20/20 API end-to-end checks (`apps/backend/scripts-e2e/payfast-sandbox-e2e.mjs`); 10/10 browser checks (`browser_checkout_e2e.py`: collection offered, PayFast form to the sandbox host, signed notification, return to order confirmation).
+- Not verified: the real PayFast sandbox (needs the owner's sandbox account); the empty-value signature rule is unconfirmed until then.
+- Needed from owner: local delivery fee and times for Matsulu and Mbombela, PayFast sandbox merchant id, key and passphrase, approval of products.
+- Known: Redis modules (event bus, cache, locking) are Phase 9; refunds manual.

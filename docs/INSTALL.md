@@ -11,3 +11,8 @@ Requirements: Node >= 22.23.4, pnpm 10.11.1, PostgreSQL 15+, Redis.
 7. `pnpm storefront:dev` (http://localhost:8000). `NEXT_PUBLIC_*` values are fixed at build time, so rebuild after changing them.
 
 Never commit `.env` files. Production deployment needs owner approval.
+
+## PayFast (sandbox) setup
+1. Copy the PayFast block from `apps/backend/.env.template` into `apps/backend/.env`. Use your own sandbox merchant id, key and passphrase from sandbox.payfast.co.za. Set `STOREFRONT_URL` and `BACKEND_PUBLIC_URL` (the notify URL must be publicly reachable for real sandbox tests).
+2. Run `pnpm --filter backend exec medusa exec ./src/scripts/configure-commerce.ts` once to attach PayFast to the South Africa region and create the free Collection option.
+3. Tests: `pnpm --filter backend test:unit`; end-to-end with `node apps/backend/scripts-e2e/payfast-sandbox-e2e.mjs` (see header for env vars).
