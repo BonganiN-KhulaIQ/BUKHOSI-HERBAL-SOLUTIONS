@@ -44,3 +44,10 @@ Catalog says "fourteen products"; twelve are named. Not supplied: ingredients li
 
 ## Open questions
 See the chat message of 2 December 2026; answers are recorded in `docs/PROGRESS.md`.
+
+## Owner answers, 2 December 2026
+- Cannabis/hemp products are not in this catalog; a Hemp council certificate exists for the hemp products only.
+- Legal name as shown on the logo. Registration number and VAT status still missing.
+- Ingredients lists do not exist yet.
+- No organic certificate for catalog products, so "organic" is dropped from the site copy.
+- "100% KHANYI" to be ignored.
