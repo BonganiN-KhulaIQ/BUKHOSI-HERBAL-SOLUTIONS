@@ -10,7 +10,7 @@ Last updated: 2 December 2026
 
 ## Open items for owner
 
-- Regulated ingredients: answer to "does any product contain cannabis, hemp, or other regulated ingredients?" recorded as "yes" but unclear whether it means "yes, some do" or a general "yes". Until clarified, all such products are treated as `restricted`. Which products?
+- Regulated ingredients: owner confirmed on 2 December 2026 that **some products contain cannabis or hemp**. Products not yet identified, so every product stays `restricted` (unpublished, not orderable) until the owner names which ones are affected and legal clearance exists.
 - Business information checklist: `docs/DISCOVERY_REPORT.md` section 16
 
 ## Phase 3 known issues (tracked)
@@ -20,3 +20,9 @@ Last updated: 2 December 2026
 - Storefront still shows starter branding and placeholder policy pages (Phase 4).
 - Shipping options, shipping prices, return policy values and products are intentionally absent until the owner supplies them.
 - Admin user access level (RBAC Option A) still to be confirmed in the admin UI.
+
+## Owner decisions, 2 December 2026
+- Product wording on the site: neutral (name, ingredient, size, how to use). No health benefit claims until legal sign-off.
+- Contact numbers: both 076 343 9060 (WhatsApp orders) and 082 909 1882 (calls).
+- Launch ordering: website checkout with PayFast, sandbox first.
+- Catalog and logo recorded in `docs/BUSINESS_INPUTS.md`.
