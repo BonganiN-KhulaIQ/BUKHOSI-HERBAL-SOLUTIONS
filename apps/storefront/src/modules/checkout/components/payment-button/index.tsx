@@ -1,6 +1,6 @@
 "use client"
 
-import { isAdyen, isManual, isStripeLike } from "@lib/constants"
+import { isAdyen, isManual, isPayfast, isStripeLike } from "@lib/constants"
 import { placeOrder } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
@@ -10,6 +10,7 @@ import React, { useState } from "react"
 import ErrorMessage from "../error-message"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import AdyenPaymentButton from "./adyen-payment-button"
+import PayfastPaymentButton from "./payfast-payment-button"
 
 type PaymentButtonProps = {
   cart: HttpTypes.StoreCart
@@ -43,6 +44,14 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
         <AdyenPaymentButton
           notReady={notReady}
           cart={cart}
+          data-testid={dataTestId}
+        />
+      )
+    case isPayfast(paymentSession?.provider_id):
+      return (
+        <PayfastPaymentButton
+          notReady={notReady}
+          session={paymentSession}
           data-testid={dataTestId}
         />
       )

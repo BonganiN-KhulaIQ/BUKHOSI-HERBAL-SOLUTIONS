@@ -20,3 +20,13 @@ Status: Accepted (Phase 3). Seed creates the BUKHOSI sales channel, ZAR store, "
 
 ## ADR-007: Logo used as supplied; neutral product wording
 Status: Accepted by owner, 2 December 2026. The owner chose to use the logo as is, including the cannabis leaf, after being told that cannabis-leaf imagery can draw attention from regulators, payment providers and advertising rules. Risk accepted by owner; the payment-gateway application should disclose the branding. The 14-product catalog contains no cannabis or hemp products. Website copy stays neutral (name, size, use) with no health-benefit claims, no "organic" and no "100% KHANYI" until the owner supplies evidence and legal sign-off.
+
+## ADR-008: PayFast provider, compliance gate and delivery model
+Status: Implemented in Phase 5 (sandbox only). Pending independent security and test review before merge.
+- Payment is confirmed only by PayFast's server-to-server notification (ITN): signature, merchant id, our own payment id and amount, and a server confirmation call must all pass. The browser return page never marks an order paid; it only polls for the order the ITN created.
+- A client cannot inject "verified" data into a payment session: verification is stored with an HMAC proof (`PAYFAST_RECORD_SECRET`, falls back to `JWT_SECRET`) that only the backend can produce.
+- `merchant_key` appears in the checkout form because PayFast's redirect flow requires it. The passphrase never leaves the backend.
+- Refunds are manual in the PayFast dashboard (provider refuses automated refunds).
+- Compliance gate: `metadata.compliance_status` is approved, pending_review or restricted. It fails closed and is enforced when adding to cart, updating a line and completing a cart. `pending_review` products are orderable only when `PAYFAST_MODE=sandbox`. The catalog stays `pending_review` until the owner supplies ingredients and approves.
+- Delivery: no courier shipping. A free "Collection" option exists. Local delivery in Matsulu and Mbombela is not created until the owner gives a fee and times.
+- Live mode requires `PAYFAST_LIVE_APPROVED=yes` and a passphrase (checked at boot).

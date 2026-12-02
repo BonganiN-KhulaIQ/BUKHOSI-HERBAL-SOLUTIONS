@@ -25,6 +25,10 @@ export const paymentInfoMap: Record<
     title: "PayPal",
     icon: <PayPal />,
   },
+  pp_payfast_payfast: {
+    title: "PayFast (card or Instant EFT)",
+    icon: <CreditCard />,
+  },
   pp_system_default: {
     title: "Manual Payment",
     icon: <CreditCard />,
@@ -98,6 +102,9 @@ export const isStripeLike = (providerId?: string) => {
 
 export const isPaypal = (providerId?: string) => {
   return providerId?.startsWith("pp_paypal")
+}
+export const isPayfast = (providerId?: string) => {
+  return providerId === "pp_payfast_payfast"
 }
 export const isManual = (providerId?: string) => {
   return providerId?.startsWith("pp_system_default")

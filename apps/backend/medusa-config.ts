@@ -1,4 +1,5 @@
 import { loadEnv, defineConfig } from '@medusajs/framework/utils'
+import { payfastConfig } from './src/lib/payfast-config'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
@@ -17,6 +18,12 @@ function assertProductionConfig() {
     if (PLACEHOLDER_SECRETS.has(value.toLowerCase()) || value.length < 32) {
       problems.push(`${key} is missing, a placeholder, or shorter than 32 characters`)
     }
+  }
+  if (process.env.PAYFAST_MODE === 'live' && process.env.PAYFAST_LIVE_APPROVED !== 'yes') {
+    problems.push('PAYFAST_MODE=live requires PAYFAST_LIVE_APPROVED=yes (set only after written owner approval)')
+  }
+  if (process.env.PAYFAST_MODE === 'live' && !process.env.PAYFAST_PASSPHRASE) {
+    problems.push('PAYFAST_PASSPHRASE is required in live mode')
   }
   if (!process.env.DATABASE_URL) problems.push('DATABASE_URL is not set')
   if (!process.env.REDIS_URL) problems.push('REDIS_URL is not set (required in production)')
@@ -37,6 +44,9 @@ function assertProductionConfig() {
 
 assertProductionConfig()
 
+// PayFast payment provider: registered only when credentials are configured.
+const payfast = payfastConfig()
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -47,5 +57,17 @@ module.exports = defineConfig({
       jwtSecret: process.env.JWT_SECRET,
       cookieSecret: process.env.COOKIE_SECRET,
     }
-  }
+  },
+  modules: payfast
+    ? [
+        {
+          resolve: '@medusajs/medusa/payment',
+          options: {
+            providers: [
+              { resolve: './src/modules/payfast', id: 'payfast', options: payfast },
+            ],
+          },
+        },
+      ]
+    : [],
 })
