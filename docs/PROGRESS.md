@@ -6,7 +6,8 @@ Last updated: 2 December 2026
 |-------|--------|
 | 1 Discovery | Complete; approved by owner (architecture, RBAC Option A, PayFast sandbox) |
 | 2 AI team configuration | Complete in the local repository; awaiting owner review (see below) |
-| 3 Project foundation | Complete on branch `feat/foundation`; awaiting owner review |
+| 3 Project foundation | Complete and merged to `main` (PR #1) |
+| 4 Brand and storefront | In progress on `feat/storefront-brand`; first pass complete, awaiting owner review |
 
 ## Open items for owner
 
@@ -31,3 +32,11 @@ Last updated: 2 December 2026
 - "Organic": no certificate exists for the catalog products (only a Hemp council certificate for hemp), so the word is NOT used on the site.
 - "100% KHANYI" label: owner said to ignore; not shown on the site.
 - Names for the two unnamed products and the soap: not yet supplied (owner's reply was cut off at item 6).
+
+## Phase 4 first pass (feat/storefront-brand)
+- Catalog loaded from the owner's PDF: 11 products live in the local shop, Skin Soap held as draft, the two unnamed products not created. Neutral wording; no stock set (dev-only stock flag exists).
+- Logo used as supplied by the owner (decision recorded in ADR-007). Brand colours taken from the logo.
+- Medusa branding, GitHub links and onboarding banners removed; footer shows owner-supplied contact details and the owner's SAHPRA notice.
+- Terms, privacy, shipping and returns pages are drafts pending legal review; shipping and returns show "not published yet" until the owner gives values.
+- Search index switched to ZAR (run `db:migrate:search`).
+- Still needed from owner: soap name/description/photo, two unnamed products, ingredients, sizes/weights, stock, delivery prices and areas, return policy, legal entity details.

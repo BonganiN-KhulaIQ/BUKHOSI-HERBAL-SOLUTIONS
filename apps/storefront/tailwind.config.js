@@ -20,6 +20,7 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        bukhosi: { green: "#0c4300", gold: "#b38c25", cream: "#fbf7f4" },
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",

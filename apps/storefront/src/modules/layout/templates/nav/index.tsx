@@ -1,4 +1,6 @@
+import Image from "next/image"
 import { Suspense } from "react"
+import { BRAND } from "@lib/brand"
 
 import { listLocales } from "@lib/data/locales"
 import { getLocale } from "@lib/data/locale-actions"
@@ -29,10 +31,19 @@ export default async function Nav() {
           <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
+              className="flex items-center gap-x-3 txt-compact-xlarge-plus text-bukhosi-green hover:text-ui-fg-base uppercase"
               data-testid="nav-store-link"
             >
-              Medusa Store
+              <Image
+                src="/brand/logo-192.jpg"
+                alt=""
+                width={40}
+                height={40}
+                className="rounded-full"
+                priority
+              />
+              <span className="hidden small:inline">{BRAND.name}</span>
+              <span className="sr-only small:hidden">{BRAND.name}</span>
             </LocalizedClientLink>
           </div>
 

@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-
+import { BRAND } from "@lib/brand"
 import { STORE_NAME } from "@lib/util/site"
 import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
 
@@ -16,14 +16,15 @@ export default function TermsPage() {
     <PolicyPage title="Terms of service">
       <PlaceholderNotice />
       <p>
-        By placing an order with {STORE_NAME} you agree to these terms. Prices,
-        product availability and shipping options are shown on the product
-        pages and at checkout, and may change without notice.
+        These terms apply to purchases from {BRAND.name}, {BRAND.addressLines.join(", ")}.
+        Contact: {BRAND.email}, WhatsApp {BRAND.whatsappDisplay}.
       </p>
       <p>
-        Orders are confirmed by email once payment is received. Returns and
-        refunds are handled according to our return policy.
+        Prices are shown in South African rand (ZAR). Prices, availability and
+        delivery options are shown on the product pages and at checkout.
+        Delivery and returns terms are on the shipping and returns pages.
       </p>
+      <p>{BRAND.notice}</p>
     </PolicyPage>
   )
 }

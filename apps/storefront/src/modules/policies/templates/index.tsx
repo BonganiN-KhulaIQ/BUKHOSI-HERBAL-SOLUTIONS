@@ -43,8 +43,11 @@ export const ShippingSummary = ({
 )
 
 export const PlaceholderNotice = () => (
-  <p className="text-ui-fg-subtle" data-testid="policy-placeholder">
-    This is placeholder content from the Medusa starter. Replace it with your
-    store&apos;s own text before launch.
+  <p
+    className="rounded-rounded border border-bukhosi-gold bg-bukhosi-cream p-4 text-ui-fg-base"
+    data-testid="policy-placeholder"
+  >
+    Draft, pending legal review. This page will be finalised before the store
+    opens for orders.
   </p>
 )

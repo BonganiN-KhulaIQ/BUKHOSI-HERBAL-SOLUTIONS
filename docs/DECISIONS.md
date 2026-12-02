@@ -17,3 +17,6 @@ Status: Accepted (part of the approved architecture). `/ucp/*`, `/buy/*`, `/llms
 
 ## ADR-006: Base store seeded for South Africa only
 Status: Accepted (Phase 3). Seed creates the BUKHOSI sales channel, ZAR store, "South Africa" region (ZA), ZA tax region, one placeholder stock location and fulfilment zone. It creates no products, prices, shipping options or policy values. The starter's EUR/European demo seed, demo-product script and invented policy defaults were removed. Production boot is blocked by `medusa-config.ts` when secrets are placeholders, Redis is unset, or CORS contains localhost or docs.medusajs.com.
+
+## ADR-007: Logo used as supplied; neutral product wording
+Status: Accepted by owner, 2 December 2026. The owner chose to use the logo as is, including the cannabis leaf, after being told that cannabis-leaf imagery can draw attention from regulators, payment providers and advertising rules. Risk accepted by owner; the payment-gateway application should disclose the branding. The 14-product catalog contains no cannabis or hemp products. Website copy stays neutral (name, size, use) with no health-benefit claims, no "organic" and no "100% KHANYI" until the owner supplies evidence and legal sign-off.
