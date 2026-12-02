@@ -98,8 +98,15 @@ describe("provider", () => {
   });
   it("keeps a verified session unchanged on update", async () => {
     const verified = { m_payment_id: "s", amount: "180.00", payfast_verification: { status: "COMPLETE", pf_payment_id: "1", amount_gross: "180.00", verified_at: "x", proof: makeProof("s3cret", "s", "1", "180.00") } };
-    const r = await svc.updatePayment({ amount: 999, currency_code: "zar", data: verified });
+    const r = await svc.updatePayment({ amount: 180, currency_code: "zar", data: verified });
     expect(r.data).toEqual(verified);
+  });
+  it("drops verification when the cart total changes afterwards", async () => {
+    const verified = { m_payment_id: "s", amount: "180.00", payfast_verification: { status: "COMPLETE", pf_payment_id: "1", amount_gross: "180.00", verified_at: "x", proof: makeProof("s3cret", "s", "1", "180.00") } };
+    const r = await svc.updatePayment({ amount: 999, currency_code: "zar", data: verified });
+    expect(r.status).toBe("pending");
+    expect((r.data as any).amount).toBe("999.00");
+    expect((r.data as any).payfast_verification).toBeNull();
   });
   it("refuses automated refunds", async () => {
     await expect(svc.refundPayment({ amount: 1, data: {} })).rejects.toThrow("dashboard");
@@ -110,8 +117,14 @@ describe("validate url override", () => {
   it("is honoured in sandbox and ignored in live", async () => {
     const urls: string[] = [];
     const spy = async (u: string) => { urls.push(u); return new Response("VALID"); };
-    await verifyItn({ ...base, rawBody: itnBody(), fetchImpl: spy as any, validateUrlOverride: "http://fake/validate" });
-    await verifyItn({ ...base, mode: "live", rawBody: itnBody(), fetchImpl: spy as any, validateUrlOverride: "http://fake/validate" });
-    expect(urls).toEqual(["http://fake/validate", "https://www.payfast.co.za/eng/query/validate"]);
+    await verifyItn({ ...base, rawBody: itnBody(), fetchImpl: spy as any, validateUrlOverride: "http://localhost:9911/validate" });
+    await verifyItn({ ...base, mode: "live", rawBody: itnBody(), fetchImpl: spy as any, validateUrlOverride: "http://localhost:9911/validate" });
+    expect(urls).toEqual(["http://localhost:9911/validate", "https://www.payfast.co.za/eng/query/validate"]);
+  });
+  it("ignores an override that is not localhost", async () => {
+    const urls: string[] = [];
+    const spy = async (u: string) => { urls.push(u); return new Response("VALID"); };
+    await verifyItn({ ...base, rawBody: itnBody(), fetchImpl: spy as any, validateUrlOverride: "http://evil.example.com/validate" });
+    expect(urls).toEqual(["https://sandbox.payfast.co.za/eng/query/validate"]);
   });
 });

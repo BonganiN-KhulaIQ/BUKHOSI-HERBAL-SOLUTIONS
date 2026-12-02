@@ -83,6 +83,10 @@ check("order created only after verified notification", !!orderId, String(orderI
 r = await postItn(itn(base));
 const orderId2 = await statusOf();
 check("replayed notification is idempotent", r.status === 200 && orderId2 === orderId);
+{
+  const burst = await Promise.all(Array.from({ length: 5 }, () => postItn(itn(base))));
+  check("5 parallel replays: all acknowledged, same single order", burst.every((x) => x.status === 200) && (await statusOf()) === orderId, burst.map((x) => x.status).join(","));
+}
 if (orderId) {
   const o = (await j(`/admin/orders/${orderId}?fields=payment_status,total,payment_collections.payments.captured_at`, { token: admin })).data.order;
   check("order payment captured, total matches", o.payment_status === "captured" && Number(o.total) === Number(total), `${o.payment_status} ${o.total}`);

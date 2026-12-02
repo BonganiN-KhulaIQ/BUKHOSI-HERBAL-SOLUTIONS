@@ -12,6 +12,10 @@ const PLACEHOLDER_SECRETS = new Set(['', 'supersecret', 'secret', 'changeme'])
 function assertProductionConfig() {
   if (process.env.NODE_ENV !== 'production') return
   const problems: string[] = []
+  if (process.env.PAYFAST_MERCHANT_ID) {
+    if ((process.env.PAYFAST_RECORD_SECRET ?? '').length < 32) problems.push('PAYFAST_RECORD_SECRET must be set (32+ characters, not the JWT secret)')
+    if (process.env.PAYFAST_SANDBOX_VALIDATE_URL) problems.push('PAYFAST_SANDBOX_VALIDATE_URL must not be set in production')
+  }
 
   for (const key of ['JWT_SECRET', 'COOKIE_SECRET'] as const) {
     const value = (process.env[key] ?? '').trim()

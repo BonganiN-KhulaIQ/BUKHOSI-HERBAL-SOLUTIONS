@@ -115,7 +115,8 @@ export default class PayfastProviderService extends AbstractPaymentProvider<Payf
 
   async updatePayment(input: UpdatePaymentInput): Promise<UpdatePaymentOutput> {
     const data = (input.data ?? {}) as Record<string, any>;
-    if (this.isVerified(data)) return { data, status: "captured" };
+    // A verified payment stays valid only while the cart total is unchanged.
+    if (this.isVerified(data) && toRand(input.amount) === String(data.amount)) return { data, status: "captured" };
     const id = data.m_payment_id ?? input.context?.idempotency_key ?? randomUUID();
     const amount = toRand(input.amount);
     return {

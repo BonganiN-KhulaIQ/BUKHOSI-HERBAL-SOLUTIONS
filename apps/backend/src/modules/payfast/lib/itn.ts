@@ -41,11 +41,12 @@ export async function verifyItn(input: ItnCheckInput): Promise<ItnResult> {
 
   const doFetch = input.fetchImpl ?? fetch;
   try {
-    const url = input.mode === "sandbox" && input.validateUrlOverride ? input.validateUrlOverride : `${hostFor(input.mode)}/eng/query/validate`;
+    const url = input.mode === "sandbox" && input.validateUrlOverride && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(input.validateUrlOverride) ? input.validateUrlOverride : `${hostFor(input.mode)}/eng/query/validate`;
     const res = await doFetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: paramString(pairs, true),
+      signal: AbortSignal.timeout(5000),
     });
     const text = (await res.text()).trim();
     if (text !== "VALID") return { ok: false, reason: "server_confirmation_failed" };
