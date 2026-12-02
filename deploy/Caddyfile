@@ -1,0 +1,7 @@
+# Caddy obtains and renews HTTPS certificates automatically.
+{$SHOP_DOMAIN}, www.{$SHOP_DOMAIN} {
+	reverse_proxy storefront:8000
+}
+{$API_DOMAIN} {
+	reverse_proxy backend:9000
+}
