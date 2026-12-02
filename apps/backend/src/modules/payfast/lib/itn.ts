@@ -35,7 +35,7 @@ export async function verifyItn(input: ItnCheckInput): Promise<ItnResult> {
   if (get("m_payment_id") !== input.expected.m_payment_id) return { ok: false, reason: "payment_id_mismatch" };
 
   const gross = get("amount_gross");
-  if (!gross || !Number.isFinite(Number(gross)) || cents(gross) !== cents(input.expected.amount)) {
+  if (!/^\d+(\.\d{1,2})?$/.test(gross) || cents(gross) !== cents(input.expected.amount)) {
     return { ok: false, reason: "amount_mismatch" };
   }
 

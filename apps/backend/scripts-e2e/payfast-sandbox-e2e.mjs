@@ -102,6 +102,26 @@ const blocked = await j(`/store/carts/${c2.id}/line-items`, { method: "POST", bo
 check("restricted product cannot be added to cart", blocked.status >= 400, `status=${blocked.status} ${blocked.data?.message ?? ""}`);
 await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "pending_review" } } });
 
+// Restricted AFTER carting: paid at PayFast but must not become an order, and PayFast must not retry forever.
+{
+  const c3 = (await j("/store/carts", { method: "POST", body: { region_id: region.id, email: "late@example.com" } })).data.cart;
+  await j(`/store/carts/${c3.id}/line-items`, { method: "POST", body: { variant_id: kv, quantity: 1 } });
+  await j(`/store/carts/${c3.id}`, { method: "POST", body: { shipping_address: addr, billing_address: addr } });
+  const o3 = (await j(`/store/shipping-options?cart_id=${c3.id}`)).data.shipping_options;
+  await j(`/store/carts/${c3.id}/shipping-methods`, { method: "POST", body: { option_id: o3[0].id } });
+  const pc3 = (await j("/store/payment-collections", { method: "POST", body: { cart_id: c3.id } })).data.payment_collection;
+  const s3 = (await j(`/store/payment-collections/${pc3.id}/payment-sessions`, { method: "POST", body: { provider_id: "pp_payfast_payfast" } })).data.payment_collection.payment_sessions[0];
+  const t3 = (await j(`/store/carts/${c3.id}`)).data.cart.total;
+  await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "restricted" } } });
+  const comp = await j(`/store/carts/${c3.id}/complete`, { method: "POST" });
+  check("cart with a product restricted after carting cannot complete", comp.data?.type !== "order", `type=${comp.data?.type}`);
+  const p3 = [["m_payment_id", s3.id], ["pf_payment_id", "1089299"], ["payment_status", "COMPLETE"], ["item_name", "BUKHOSI order"], ["amount_gross", Number(t3).toFixed(2)], ["amount_fee", "-3.00"], ["amount_net", "97.00"], ["merchant_id", process.env.MERCHANT_ID ?? "10000100"]];
+  const rr = await postItn(itn(p3));
+  const st3 = (await j(`/store/payfast/status?cart_id=${c3.id}`)).data.order_id;
+  check("paid-but-restricted: acknowledged (no retry loop) and no order created", rr.status === 200 && !st3, `status=${rr.status} order=${st3}`);
+  await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metadata: { compliance_status: "pending_review" } } });
+}
+
 fake.close();
 console.log(`\n${results.filter(Boolean).length}/${results.length} checks passed`);
 process.exit(results.every(Boolean) ? 0 : 1);
