@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-
+import { BRAND } from "@lib/brand"
 import { STORE_NAME } from "@lib/util/site"
 import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
 
@@ -16,13 +16,20 @@ export default function PrivacyPage() {
     <PolicyPage title="Privacy policy">
       <PlaceholderNotice />
       <p>
-        {STORE_NAME} collects the information you provide at checkout, such as
-        your name, email address and shipping address, to process and deliver
-        your order.
+        {BRAND.name} is the responsible party for the personal information
+        collected on this website. Questions about your information:{" "}
+        {BRAND.email}.
       </p>
       <p>
-        Payment details are handled by our payment provider and are not stored
-        by the store. Cookies are used to keep your cart and sign-in session.
+        We collect what you provide at checkout, such as your name, email
+        address, phone number and delivery address, to process and deliver your
+        order. Payment card details are handled by our payment provider and are
+        not stored by this store. Cookies are used to keep your cart and
+        sign-in session.
+      </p>
+      <p>
+        The full POPIA notice (Information Officer, retention periods, how to
+        access or correct your information) will be added after legal review.
       </p>
     </PolicyPage>
   )
