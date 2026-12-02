@@ -334,6 +334,21 @@ export async function submitPromotionForm(
 }
 
 // TODO: Pass a POJO instead of a form entity here
+/**
+ * Local delivery is matched on the exact city and province code, but shoppers
+ * type free text. Tidy the city, and mark the province for the delivery towns
+ * (Matsulu, Mbombela, and Nelspruit, the old name of Mbombela).
+ */
+const DELIVERY_TOWNS = new Set(["matsulu", "mbombela", "nelspruit"])
+function normaliseCityProvince(city: unknown, province: unknown) {
+  const tidy = String(city ?? "").trim().replace(/\s+/g, " ")
+  const key = tidy.toLowerCase()
+  if (DELIVERY_TOWNS.has(key)) {
+    return { city: key.charAt(0).toUpperCase() + key.slice(1), province: "za-mp" }
+  }
+  return { city: tidy, province: province ?? "" }
+}
+
 export async function setAddresses(currentState: unknown, formData: FormData) {
   try {
     if (!formData) {
@@ -352,9 +367,9 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         address_2: "",
         company: formData.get("shipping_address.company"),
         postal_code: formData.get("shipping_address.postal_code"),
-        city: formData.get("shipping_address.city"),
+        city: normaliseCityProvince(formData.get("shipping_address.city"), formData.get("shipping_address.province")).city,
         country_code: formData.get("shipping_address.country_code"),
-        province: formData.get("shipping_address.province"),
+        province: normaliseCityProvince(formData.get("shipping_address.city"), formData.get("shipping_address.province")).province,
         phone: formData.get("shipping_address.phone"),
       },
       email: formData.get("email"),

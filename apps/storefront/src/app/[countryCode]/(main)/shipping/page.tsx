@@ -1,42 +1,30 @@
 import { Metadata } from "next"
 
-import { getStorePolicies } from "@lib/data/store-policies"
-import {
-  PoliciesUnavailable,
-  PolicyPage,
-  ShippingSummary,
-} from "@modules/policies/templates"
-
-export const dynamic = "force-static"
-export const revalidate = 60
+import { BRAND } from "@lib/brand"
+import { PolicyPage } from "@modules/policies/templates"
 
 export const metadata: Metadata = {
-  title: "Shipping information",
-  description: "Shipping rates and delivery times.",
+  title: "Collection and local delivery",
+  description: "Collect your order or choose local delivery in Matsulu and Mbombela.",
 }
 
-export default async function ShippingPage(props: {
-  params: Promise<{ countryCode: string }>
-}) {
-  const { countryCode } = await props.params
-  const { current, currencyCode } = await getStorePolicies(countryCode)
-
+export default function ShippingPage() {
   return (
-    <PolicyPage title="Shipping information">
-      {current ? (
-        <>
-          <p>
-            Orders to {countryCode.toUpperCase()} ship with the following rates
-            and delivery times.
-          </p>
-          <ShippingSummary policies={current} currencyCode={currencyCode} />
-          <p className="text-ui-fg-subtle">
-            Available shipping methods and final costs are shown at checkout.
-          </p>
-        </>
-      ) : (
-        <PoliciesUnavailable />
-      )}
+    <PolicyPage title="Collection and local delivery">
+      <p>We do not use courier shipping. You can choose one of two options at checkout:</p>
+      <ul className="list-disc pl-6">
+        <li>
+          <strong>Collection (free):</strong> collect your order from Stand no 7199, Ext 4, Matsulu.
+        </li>
+        <li>
+          <strong>Local delivery (R15):</strong> available in Matsulu and Mbombela only. The option
+          appears at checkout when your delivery address is in one of these areas.
+        </li>
+      </ul>
+      <p className="text-ui-fg-subtle">
+        Delivery and collection times are confirmed by our team after you order. Questions? WhatsApp{" "}
+        {BRAND.whatsappDisplay} or call {BRAND.phoneDisplay}.
+      </p>
     </PolicyPage>
   )
 }
