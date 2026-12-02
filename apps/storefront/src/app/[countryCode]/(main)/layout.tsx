@@ -26,6 +26,16 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
 
   return (
     <>
+      {process.env.NEXT_PUBLIC_PROTOTYPE === "yes" && (
+        <div
+          role="note"
+          className="bg-amber-100 text-amber-900 text-center text-sm py-2 px-4"
+          data-testid="prototype-banner"
+        >
+          Prototype for stakeholder review. Payments are test payments only and
+          no real orders are taken.
+        </div>
+      )}
       <Nav />
       {customer && cart && (
         <CartMismatchBanner customer={customer} cart={cart} />

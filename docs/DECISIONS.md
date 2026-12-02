@@ -49,3 +49,6 @@ Status: Proposed, awaiting owner approval (no spend yet). One Johannesburg VPS (
 
 ## ADR-013: Phase 8 hardening
 Status: Implemented. Storefront security headers and CSP (form posts allowed only to PayFast); the starter's `/api/payment-return` route disabled; stricter production guard (https-only CORS, no wildcards, distinct secrets, explicit PayFast mode, sandbox in production only with `ALLOW_SANDBOX_IN_PRODUCTION=yes`); product create path guarded like update; cart server action returns errors instead of throwing; phone number now required. Login rate limiting is deliberately left to the edge (Cloudflare or Caddy plugin) and is a go-live item.
+
+## ADR-014: Free prototype hosting (owner decision, 2 December 2026)
+Status: Accepted. Until funding and final decisions, the shop is shown to stakeholders from a free host with PayFast sandbox (free). `PROTOTYPE_MODE=yes` lets the backend start without an email provider (emails are logged), requires `PAYFAST_MODE=sandbox`, and the storefront shows a prototype banner (`NEXT_PUBLIC_PROTOTYPE=yes`). Recommended free host: Oracle Always Free Ampere VM (now 2 cores / 12 GB) with Docker Compose and free sslip.io HTTPS hostnames; Render, Vercel and Google free tiers were rejected (512 MB / expiring database / non-commercial licence / 1 GB). Not for real customers. See docs/PROTOTYPE_HOSTING.md.
