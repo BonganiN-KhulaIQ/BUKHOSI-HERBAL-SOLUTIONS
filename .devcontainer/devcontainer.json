@@ -1,0 +1,11 @@
+{
+  "name": "BUKHOSI prototype",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+  "forwardPorts": [8000, 9000],
+  "portsAttributes": {
+    "8000": { "label": "Shop (storefront)", "onAutoForward": "notify" },
+    "9000": { "label": "Backend and admin", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "bash deploy/codespace-start.sh setup"
+}
