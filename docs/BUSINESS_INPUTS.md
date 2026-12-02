@@ -51,3 +51,9 @@ See the chat message of 2 December 2026; answers are recorded in `docs/PROGRESS.
 - Ingredients lists do not exist yet.
 - No organic certificate for catalog products, so "organic" is dropped from the site copy.
 - "100% KHANYI" to be ignored.
+
+## Placeholders awaiting owner text (2 December 2026)
+- Return policy: `apps/storefront/src/lib/business-details.ts` (`returnPolicyParagraphs`). Empty shows a "coming soon" message with the contact numbers.
+- Company registration number: same file (`registrationNumber`). Empty shows nothing; once set it appears in the footer.
+- VAT status, product names for the two unnamed items and the soap, ingredients, sizes, stock: deferred by the owner to a later stage.
+- PayFast sandbox account: owner has none yet. The shared public PayFast sandbox (merchant 10000100) is used for development; swap in the owner's own sandbox values in `apps/backend/.env` later.

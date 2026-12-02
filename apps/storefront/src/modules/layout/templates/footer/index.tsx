@@ -3,7 +3,9 @@ import { listCollections } from "@lib/data/collections";
 import { Text, clx } from "@modules/common/components/ui";
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
+import { BUSINESS_DETAILS } from "@lib/business-details"
 import { BRAND } from "@lib/brand";
+import { BUSINESS_DETAILS } from "@lib/business-details";
 
 export default async function Footer() {
   const [{ collections }, productCategories] = await Promise.all([
@@ -180,6 +182,9 @@ export default async function Footer() {
           <Text className="txt-compact-small max-w-3xl">{BRAND.notice}</Text>
           <Text className="txt-compact-small">
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+            {BUSINESS_DETAILS.registrationNumber
+              ? ` Registration no. ${BUSINESS_DETAILS.registrationNumber}.`
+              : ""}
           </Text>
         </div>
       </div>
