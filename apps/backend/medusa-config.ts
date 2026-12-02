@@ -29,6 +29,8 @@ function assertProductionConfig() {
   if (process.env.PAYFAST_MODE === 'live' && !process.env.PAYFAST_PASSPHRASE) {
     problems.push('PAYFAST_PASSPHRASE is required in live mode')
   }
+  if (!process.env.SENDGRID_API_KEY || !process.env.EMAIL_FROM) problems.push('SENDGRID_API_KEY and EMAIL_FROM are required in production (order emails)')
+  if (!process.env.OWNER_NOTIFY_EMAIL) problems.push('OWNER_NOTIFY_EMAIL is required in production (new order alerts)')
   if (!process.env.DATABASE_URL) problems.push('DATABASE_URL is not set')
   if (!process.env.REDIS_URL) problems.push('REDIS_URL is not set (required in production)')
   for (const key of ['STORE_CORS', 'ADMIN_CORS', 'AUTH_CORS'] as const) {
@@ -62,16 +64,27 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET,
     }
   },
-  modules: payfast
-    ? [
-        {
-          resolve: '@medusajs/medusa/payment',
-          options: {
-            providers: [
-              { resolve: './src/modules/payfast', id: 'payfast', options: payfast },
-            ],
+  modules: [
+    // Emails: SendGrid when configured, otherwise the local provider just logs them.
+    {
+      resolve: '@medusajs/medusa/notification',
+      options: {
+        providers: process.env.SENDGRID_API_KEY && process.env.EMAIL_FROM
+          ? [{ resolve: '@medusajs/medusa/notification-sendgrid', id: 'sendgrid', options: { channels: ['email'], api_key: process.env.SENDGRID_API_KEY, from: process.env.EMAIL_FROM } }]
+          : [{ resolve: '@medusajs/medusa/notification-local', id: 'local', options: { name: 'Local email log', channels: ['email'] } }],
+      },
+    },
+    ...(payfast
+      ? [
+          {
+            resolve: '@medusajs/medusa/payment',
+            options: {
+              providers: [
+                { resolve: './src/modules/payfast', id: 'payfast', options: payfast },
+              ],
+            },
           },
-        },
-      ]
-    : [],
+        ]
+      : []),
+  ],
 })

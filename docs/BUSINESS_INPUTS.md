@@ -57,3 +57,7 @@ See the chat message of 2 December 2026; answers are recorded in `docs/PROGRESS.
 - Company registration number: same file (`registrationNumber`). Empty shows nothing; once set it appears in the footer.
 - VAT status, product names for the two unnamed items and the soap, ingredients, sizes, stock: deferred by the owner to a later stage.
 - PayFast sandbox account: owner has none yet. The shared public PayFast sandbox (merchant 10000100) is used for development; swap in the owner's own sandbox values in `apps/backend/.env` later.
+
+## Stock and email (2 December 2026)
+- Stock: 1 of each published product until the owner gives real numbers (set in the admin under Inventory).
+- Emails: SendGrid chosen. Owner to create the account, an API key and a verified sender address.
