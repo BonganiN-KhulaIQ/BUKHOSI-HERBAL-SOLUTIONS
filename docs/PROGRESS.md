@@ -10,7 +10,7 @@ Last updated: 2 December 2026
 
 ## Open items for owner
 
-- Regulated ingredients: answer to "does any product contain cannabis, hemp, or other regulated ingredients?" recorded as "yes" but unclear whether it means "yes, some do" or a general "yes". Until clarified, all such products are treated as `restricted`. Which products?
+- Regulated ingredients: owner confirmed on 2 December 2026 that some products contain cannabis or hemp, and that **none of them are in the 14-product catalog**. The owner holds a certificate from the Hemp council for the hemp products only. Those products are not loaded into the shop; if added later they start as `restricted` (unpublished, not orderable) until legal clearance exists. Catalog products stay `draft` until the owner approves them.
 - Business information checklist: `docs/DISCOVERY_REPORT.md` section 16
 
 ## Phase 3 known issues (tracked)
@@ -20,3 +20,14 @@ Last updated: 2 December 2026
 - Storefront still shows starter branding and placeholder policy pages (Phase 4).
 - Shipping options, shipping prices, return policy values and products are intentionally absent until the owner supplies them.
 - Admin user access level (RBAC Option A) still to be confirmed in the admin UI.
+
+## Owner decisions, 2 December 2026
+- Product wording on the site: neutral (name, ingredient, size, how to use). No health benefit claims until legal sign-off.
+- Contact numbers: both 076 343 9060 (WhatsApp orders) and 082 909 1882 (calls).
+- Launch ordering: website checkout with PayFast, sandbox first.
+- Catalog and logo recorded in `docs/BUSINESS_INPUTS.md`.
+- Legal name: as on the logo, "BUKHOSI Herbal Solutions". Registration number and VAT status not yet supplied.
+- Ingredients lists: not available yet (needed before publishing any product).
+- "Organic": no certificate exists for the catalog products (only a Hemp council certificate for hemp), so the word is NOT used on the site.
+- "100% KHANYI" label: owner said to ignore; not shown on the site.
+- Names for the two unnamed products and the soap: not yet supplied (owner's reply was cut off at item 6).
