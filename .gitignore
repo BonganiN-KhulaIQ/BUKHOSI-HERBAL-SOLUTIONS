@@ -1,0 +1,16 @@
+node_modules
+.pnp.*
+.yarn/*
+coverage
+**/.next/
+**/out/
+**/build
+**/dist
+.medusa
+*.pem
+*.log
+**/.env
+**/.env.local
+**/.env.*.local
+.claude/settings.local.json
+.DS_Store
