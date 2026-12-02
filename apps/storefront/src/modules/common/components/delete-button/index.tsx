@@ -8,10 +8,12 @@ const DeleteButton = ({
   id,
   children,
   className,
+  "data-testid": dataTestId,
 }: {
   id: string
   children?: React.ReactNode
   className?: string
+  "data-testid"?: string
 }) => {
   const [isDeleting, setIsDeleting] = useState(false)
 
@@ -34,9 +36,11 @@ const DeleteButton = ({
       <button
         className="flex gap-x-1 text-ui-fg-subtle hover:text-ui-fg-base cursor-pointer"
         onClick={() => handleDelete(id)}
+        aria-label="Remove item from cart"
+        data-testid={dataTestId}
       >
         {isDeleting ? <Spinner className="animate-spin" /> : <Trash />}
-        <span>{children}</span>
+        <span>{children ?? "Remove"}</span>
       </button>
     </div>
   )
