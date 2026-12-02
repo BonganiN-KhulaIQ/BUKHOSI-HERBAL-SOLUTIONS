@@ -47,3 +47,9 @@ Last updated: 2 December 2026
 - Not verified: the real PayFast sandbox (needs the owner's sandbox account); the empty-value signature rule is unconfirmed until then.
 - Needed from owner: local delivery fee and times for Matsulu and Mbombela, PayFast sandbox merchant id, key and passphrase, approval of products.
 - Known: Redis modules (event bus, cache, locking) are Phase 9; refunds manual.
+
+## Phase 6 - integration (feat/integration-journey)
+- Customer journey test `apps/backend/scripts-e2e/journey_e2e.py` (desktop 1280 and mobile 390): 12 pages including the 404 page, no horizontal overflow on mobile, product listing, search, cart quantity change and removal, account registration, order history, logout, console errors. 52/52 passed. Regression: API e2e 23/23, browser checkout 10/10, unit tests 66.
+- Defect fixed: the cart "remove" control was an unlabelled icon with no test hook; it is now labelled "Remove".
+- Not done / needs owner: order confirmation emails (no email provider configured), real stock numbers (products are stock-managed, so with zero stock they show as unavailable), the owner's PayFast sandbox account.
+- Dev note: after a storefront rebuild, delete `apps/storefront/.next` first; stale cached pages caused chunk errors in testing.

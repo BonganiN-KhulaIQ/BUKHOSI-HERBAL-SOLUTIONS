@@ -44,8 +44,9 @@ check("add approved/sandbox-orderable product to cart", add.status === 200);
 const addr = { first_name: "Test", last_name: "Buyer", address_1: "1 Test St", city: "Matsulu", country_code: "za", postal_code: "1203", phone: "0820000000" };
 await j(`/store/carts/${cart.id}`, { method: "POST", body: { shipping_address: addr, billing_address: addr } });
 const opts = (await j(`/store/shipping-options?cart_id=${cart.id}`)).data.shipping_options;
-check("collection option offered at R0", opts.length === 1 && opts[0].name === "Collection" && opts[0].amount === 0, JSON.stringify(opts.map((o) => [o.name, o.amount])));
-await j(`/store/carts/${cart.id}/shipping-methods`, { method: "POST", body: { option_id: opts[0].id } });
+const coll = opts.find((o) => o.name === "Collection");
+check("collection (R0) and local delivery (R15) offered for Matsulu", opts.length === 2 && coll?.amount === 0 && opts.find((o) => o.name === "Local delivery")?.amount === 15, JSON.stringify(opts.map((o) => [o.name, o.amount])));
+await j(`/store/carts/${cart.id}/shipping-methods`, { method: "POST", body: { option_id: coll.id } });
 
 const pc = (await j("/store/payment-collections", { method: "POST", body: { cart_id: cart.id } })).data.payment_collection;
 const sess = (await j(`/store/payment-collections/${pc.id}/payment-sessions`, { method: "POST", body: { provider_id: "pp_payfast_payfast", data: { payfast_verification: { status: "COMPLETE", amount_gross: "100.00" } } } })).data.payment_collection.payment_sessions[0];
@@ -108,7 +109,7 @@ await j(`/admin/products/${pid}`, { method: "POST", token: admin, body: { metada
   await j(`/store/carts/${c3.id}/line-items`, { method: "POST", body: { variant_id: kv, quantity: 1 } });
   await j(`/store/carts/${c3.id}`, { method: "POST", body: { shipping_address: addr, billing_address: addr } });
   const o3 = (await j(`/store/shipping-options?cart_id=${c3.id}`)).data.shipping_options;
-  await j(`/store/carts/${c3.id}/shipping-methods`, { method: "POST", body: { option_id: o3[0].id } });
+  await j(`/store/carts/${c3.id}/shipping-methods`, { method: "POST", body: { option_id: o3.find((o) => o.name === "Collection").id } });
   const pc3 = (await j("/store/payment-collections", { method: "POST", body: { cart_id: c3.id } })).data.payment_collection;
   const s3 = (await j(`/store/payment-collections/${pc3.id}/payment-sessions`, { method: "POST", body: { provider_id: "pp_payfast_payfast" } })).data.payment_collection.payment_sessions[0];
   const t3 = (await j(`/store/carts/${c3.id}`)).data.cart.total;
